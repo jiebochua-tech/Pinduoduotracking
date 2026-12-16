@@ -84,7 +84,7 @@ onAuthStateChanged(auth, (user) => {
     }
 });
 
-window.saveRecords = function() {
+window.saveRecords = function () {
     if (!window.currentUser) {
         window.showToast("请先登录 Google 账号！", "error");
         return;

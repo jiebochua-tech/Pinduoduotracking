@@ -1,5 +1,4 @@
 renderTable();
-        }
 
 function updateSelectionUI() {
     const validIds = new Set(window.records.map(r => r.id));
