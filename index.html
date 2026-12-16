@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,19 +14,47 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
+
     <style>
-        body { 
-            font-family: 'Inter', system-ui, -apple-system, sans-serif; 
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
         }
 
-        .custom-scrollbar::-webkit-scrollbar { height: 6px; width: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: #F8FAFC; border-radius: 4px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
-        .badge-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
-        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.75; } }
-        
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F8FAFC;
+            border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+
+        .badge-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.75;
+            }
+        }
+
         .flatpickr-calendar {
             background: #FFFFFF !important;
             border-radius: 1rem !important;
@@ -34,26 +63,38 @@
             font-family: 'Inter', sans-serif !important;
             color: #1E293B !important;
         }
-        .flatpickr-day.selected { 
-            background: linear-gradient(135deg, #059669, #0284C7) !important; 
-            border-color: transparent !important; 
-            color: #FFFFFF !important; 
+
+        .flatpickr-day.selected {
+            background: linear-gradient(135deg, #059669, #0284C7) !important;
+            border-color: transparent !important;
+            color: #FFFFFF !important;
         }
     </style>
 </head>
+
 <body class="bg-slate-100 text-slate-800 min-h-screen pb-16 antialiased">
 
     <!-- Toast Notification -->
     <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- 全局浮动三点操作菜单 (防表格裁切) -->
-    <div id="rowActionMenu" class="hidden fixed z-50 w-36 bg-white rounded-xl shadow-xl border border-slate-200 text-slate-700 overflow-hidden">
-        <button id="menuDetailBtn" class="w-full text-left px-4 py-2.5 text-xs hover:bg-teal-50 hover:text-teal-700 font-semibold border-b border-slate-100 flex items-center gap-2 transition-colors">
-            <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+    <div id="rowActionMenu"
+        class="hidden fixed z-50 w-36 bg-white rounded-xl shadow-xl border border-slate-200 text-slate-700 overflow-hidden">
+        <button id="menuDetailBtn"
+            class="w-full text-left px-4 py-2.5 text-xs hover:bg-teal-50 hover:text-teal-700 font-semibold border-b border-slate-100 flex items-center gap-2 transition-colors">
+            <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
             订单信息
         </button>
-        <button id="menuDeleteBtn" class="w-full text-left px-4 py-2.5 text-xs text-rose-600 hover:bg-rose-50 font-semibold flex items-center gap-2 transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+        <button id="menuDeleteBtn"
+            class="w-full text-left px-4 py-2.5 text-xs text-rose-600 hover:bg-rose-50 font-semibold flex items-center gap-2 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                </path>
+            </svg>
             删除订单
         </button>
     </div>
@@ -65,16 +106,20 @@
             <div class="flex items-start justify-between gap-4">
                 <div class="flex items-start gap-3.5">
                     <div class="bg-white p-1.5 rounded-xl shadow-sm shrink-0 mt-0.5">
-                        <img src="images/pinduoduo-seeklogo.svg" 
-                             onerror="this.onerror=null; this.src='https://jiebochua-tech.github.io/Pinduoduotracking/images/pinduoduo-seeklogo.svg';" 
-                             alt="拼多多" 
-                             class="w-7 h-7 sm:w-8 sm:h-8 object-contain">
+                        <img src="images/pinduoduo-seeklogo.svg"
+                            onerror="this.onerror=null; this.src='https://jiebochua-tech.github.io/Pinduoduotracking/images/pinduoduo-seeklogo.svg';"
+                            alt="拼多多" class="w-7 h-7 sm:w-8 sm:h-8 object-contain">
                     </div>
                     <div>
                         <div class="flex flex-wrap items-center gap-2.5">
                             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">拼多多网购记录</h1>
-                            <span class="text-xs bg-white/15 text-white border border-white/25 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 font-medium">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                            <span
+                                class="text-xs bg-white/15 text-white border border-white/25 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 font-medium">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z">
+                                    </path>
+                                </svg>
                                 云端同步
                             </span>
                         </div>
@@ -84,8 +129,15 @@
 
                 <!-- 右上角系统设置齿轮按钮 -->
                 <div class="flex items-center justify-end shrink-0">
-                    <button onclick="openSettingsModal()" title="系统设置" aria-label="系统设置" class="bg-white/20 hover:bg-white/30 active:bg-white/35 text-white border border-white/30 p-2.5 rounded-xl shadow-sm transition-all inline-flex items-center justify-center">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <button onclick="openSettingsModal()" title="系统设置" aria-label="系统设置"
+                        class="bg-white/20 hover:bg-white/30 active:bg-white/35 text-white border border-white/30 p-2.5 rounded-xl shadow-sm transition-all inline-flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+                            </path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
                     </button>
                 </div>
             </div>
@@ -94,20 +146,34 @@
             <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <!-- 左侧功能操作按钮 -->
                 <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="openFormModal()" class="bg-white/20 hover:bg-white/30 active:bg-white/35 text-white border border-white/30 font-semibold px-3.5 py-2 rounded-lg text-xs transition-all inline-flex items-center gap-1.5 shadow-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    <button onclick="openFormModal()"
+                        class="bg-white/20 hover:bg-white/30 active:bg-white/35 text-white border border-white/30 font-semibold px-3.5 py-2 rounded-lg text-xs transition-all inline-flex items-center gap-1.5 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4">
+                            </path>
+                        </svg>
                         新增网购订单
                     </button>
                 </div>
 
                 <!-- 右侧视图切换胶囊（订单明细表 / 月度理财统计） -->
                 <div class="flex items-center gap-1.5 bg-black/15 p-1 rounded-xl border border-white/15">
-                    <button id="navTab1" onclick="switchPage('records')" class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all bg-white text-teal-700 shadow-sm inline-flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                    <button id="navTab1" onclick="switchPage('records')"
+                        class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all bg-white text-teal-700 shadow-sm inline-flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01">
+                            </path>
+                        </svg>
                         订单明细表
                     </button>
-                    <button id="navTab2" onclick="switchPage('analytics')" class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all text-white/90 hover:bg-white/15 inline-flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    <button id="navTab2" onclick="switchPage('analytics')"
+                        class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all text-white/90 hover:bg-white/15 inline-flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                            </path>
+                        </svg>
                         月度理财统计
                     </button>
                 </div>
@@ -122,7 +188,8 @@
         <div id="pageRecords" class="space-y-6">
             <!-- Stats Dashboard（4 列纯白卡片 + 灰色投影） -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-200/70 flex flex-col justify-between">
+                <div
+                    class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-200/70 flex flex-col justify-between">
                     <span class="text-xs font-semibold text-slate-500">总网购支出 (RM)</span>
                     <div class="my-2">
                         <div class="text-2xl font-extrabold text-teal-600" id="statTotalMYR">RM 0.00</div>
@@ -130,7 +197,8 @@
                     <div class="text-[11px] text-slate-400 font-medium" id="statTotalRMB">折合人民币 ¥ 0.00</div>
                 </div>
 
-                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-200/70 flex flex-col justify-between">
+                <div
+                    class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-200/70 flex flex-col justify-between">
                     <span class="text-xs font-semibold text-slate-500">订单总数</span>
                     <div class="my-2 flex items-baseline gap-1.5">
                         <span class="text-2xl font-extrabold text-slate-900" id="statTotalItems">0</span>
@@ -139,7 +207,8 @@
                     <div class="text-[11px] text-slate-400">所有已记录订单</div>
                 </div>
 
-                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-200/70 flex flex-col justify-between">
+                <div
+                    class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-200/70 flex flex-col justify-between">
                     <span class="text-xs font-semibold text-slate-500">待签收 / 已签收</span>
                     <div class="my-2 flex items-baseline gap-2 text-2xl font-extrabold">
                         <span class="text-amber-500" id="statPendingItems">0</span>
@@ -149,7 +218,8 @@
                     <div class="text-[11px] text-slate-400">根据签收时间自动统计</div>
                 </div>
 
-                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-200/70 flex flex-col justify-between">
+                <div
+                    class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-200/70 flex flex-col justify-between">
                     <span class="text-xs font-semibold text-slate-500">集包组数</span>
                     <div class="my-2 flex items-baseline gap-1.5">
                         <span class="text-2xl font-extrabold text-blue-600" id="statDuplicateGroups">0</span>
@@ -160,69 +230,103 @@
             </section>
 
             <!-- Search & Filters -->
-            <section class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-200/70 flex flex-col md:flex-row items-center justify-between gap-4">
+            <section
+                class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-200/70 flex flex-col md:flex-row items-center justify-between gap-4">
                 <div class="relative w-full md:w-96">
-                    <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                    <input type="text" id="searchInput" oninput="renderTable()" placeholder="搜索产品、订单号、快递单号..." class="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition-all">
+                    <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input type="text" id="searchInput" oninput="renderTable()" placeholder="搜索产品、订单号、快递单号..."
+                        class="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition-all">
                 </div>
                 <div class="flex items-center gap-3 w-full md:w-auto">
-                    <label class="text-xs font-semibold text-slate-500 whitespace-nowrap inline-flex items-center gap-1">
-                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+                    <label
+                        class="text-xs font-semibold text-slate-500 whitespace-nowrap inline-flex items-center gap-1">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z">
+                            </path>
+                        </svg>
                         筛选:
                     </label>
-                    <select id="statusFilter" onchange="renderTable()" class="w-full md:w-44 px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
+                    <select id="statusFilter" onchange="renderTable()"
+                        class="w-full md:w-44 px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
                         <option value="ALL">全部订单</option>
                         <option value="PENDING">待签收</option>
                         <option value="RECEIVED">已签收</option>
                         <option value="BUNDLED">集包派送</option>
                     </select>
-                    <button onclick="resetFilters()" class="text-xs font-semibold text-teal-600 hover:text-teal-700 hover:underline inline-flex items-center gap-1 whitespace-nowrap">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    <button onclick="resetFilters()"
+                        class="text-xs font-semibold text-teal-600 hover:text-teal-700 hover:underline inline-flex items-center gap-1 whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
+                            </path>
+                        </svg>
                         重置
                     </button>
                 </div>
             </section>
 
             <!-- 批量操作浮动栏 (当勾选 >= 1 条订单时显示) -->
-            <div id="bulkActionBar" class="hidden bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-200/70 flex-wrap items-center justify-between gap-3 border-l-4 border-l-teal-600 transition-all">
+            <div id="bulkActionBar"
+                class="hidden bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-200/70 flex-wrap items-center justify-between gap-3 border-l-4 border-l-teal-600 transition-all">
                 <div class="flex items-center gap-2 text-sm font-bold">
-                    <span class="px-2.5 py-0.5 rounded-full text-xs bg-teal-600 text-white" id="selectedCountBadge">已选 0 项</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs bg-teal-600 text-white" id="selectedCountBadge">已选 0
+                        项</span>
                     <span class="text-xs font-normal text-slate-500">可对选中的订单进行批量处理</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button onclick="bulkMarkReceived()" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3.5 py-2 rounded-xl transition-all inline-flex items-center gap-1 shadow-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    <button onclick="bulkMarkReceived()"
+                        class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3.5 py-2 rounded-xl transition-all inline-flex items-center gap-1 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7">
+                            </path>
+                        </svg>
                         批量标记签收
                     </button>
-                    <button onclick="bulkDeleteRecords()" class="text-xs bg-rose-600 hover:bg-rose-700 text-white font-semibold px-3.5 py-2 rounded-xl transition-all inline-flex items-center gap-1 shadow-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    <button onclick="bulkDeleteRecords()"
+                        class="text-xs bg-rose-600 hover:bg-rose-700 text-white font-semibold px-3.5 py-2 rounded-xl transition-all inline-flex items-center gap-1 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                            </path>
+                        </svg>
                         批量删除
                     </button>
-                    <button onclick="clearSelection()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl font-medium transition-colors">
+                    <button onclick="clearSelection()"
+                        class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl font-medium transition-colors">
                         取消选择
                     </button>
                 </div>
             </div>
 
             <!-- Table -->
-            <section class="bg-white rounded-2xl border border-slate-200/80 shadow-md shadow-slate-200/70 overflow-hidden">
+            <section
+                class="bg-white rounded-2xl border border-slate-200/80 shadow-md shadow-slate-200/70 overflow-hidden">
                 <div class="overflow-x-auto custom-scrollbar">
                     <table class="w-full text-left border-collapse whitespace-nowrap">
                         <thead>
-    <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
-        <th class="px-4 xl:px-5 pt-3.5 pb-2">订单号 & 下单时间</th>
-        <th class="px-4 xl:px-5 pt-3.5 pb-2 w-full">商品名称 & 规格</th>
-        <th class="px-4 xl:px-5 pt-3.5 pb-2 text-right">价格 (RM/¥)</th>
-        <th class="px-4 xl:px-5 pt-3.5 pb-2">中国物流</th>
-        <th class="px-4 xl:px-5 pt-3.5 pb-2">马来西亚物流</th>
-        <th class="px-4 xl:px-5 pt-3.5 pb-2">状态</th>
-        <th class="px-4 xl:px-5 pt-3.5 pb-2 text-center">用时</th>
-        <th class="px-4 xl:px-5 pt-3.5 pb-2 text-center">操作</th>
-    </tr>
-    <tr class="bg-slate-50/80 border-b border-slate-200 text-xs text-slate-600">
-        <th class="px-4 xl:px-5 py-2" colspan="8">
-                                    <label class="inline-flex items-center gap-2 cursor-pointer select-none font-semibold">
-                                        <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll(this.checked)" class="w-4 h-4 rounded accent-teal-600 cursor-pointer">
+                            <tr
+                                class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                                <th class="px-4 xl:px-5 pt-3.5 pb-2">订单号 & 下单时间</th>
+                                <th class="px-4 xl:px-5 pt-3.5 pb-2 w-full">商品名称 & 规格</th>
+                                <th class="px-4 xl:px-5 pt-3.5 pb-2 text-right">价格 (RM/¥)</th>
+                                <th class="px-4 xl:px-5 pt-3.5 pb-2">中国物流</th>
+                                <th class="px-4 xl:px-5 pt-3.5 pb-2">马来西亚物流</th>
+                                <th class="px-4 xl:px-5 pt-3.5 pb-2">状态</th>
+                                <th class="px-4 xl:px-5 pt-3.5 pb-2 text-center">用时</th>
+                                <th class="px-4 xl:px-5 pt-3.5 pb-2 text-center">操作</th>
+                            </tr>
+                            <tr class="bg-slate-50/80 border-b border-slate-200 text-xs text-slate-600">
+                                <th class="px-4 xl:px-5 py-2" colspan="8">
+                                    <label
+                                        class="inline-flex items-center gap-2 cursor-pointer select-none font-semibold">
+                                        <input type="checkbox" id="selectAllCheckbox"
+                                            onchange="toggleSelectAll(this.checked)"
+                                            class="w-4 h-4 rounded accent-teal-600 cursor-pointer">
                                         <span>全选</span>
                                     </label>
                                 </th>
@@ -232,7 +336,12 @@
                     </table>
                     <!-- Empty State -->
                     <div id="emptyState" class="hidden flex-col items-center justify-center py-16 text-slate-400">
-                        <svg class="w-14 h-14 text-slate-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 00-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
+                        <svg class="w-14 h-14 text-slate-300 mb-3" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 00-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4">
+                            </path>
+                        </svg>
                         <p class="font-medium text-sm">暂无记录，或需前往右上角设置登录后同步云端</p>
                     </div>
                 </div>
@@ -241,11 +350,16 @@
 
         <!-- 第 2 页：统计区域 -->
         <div id="pageAnalytics" class="hidden space-y-6">
-            <section class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-200/70 space-y-4">
+            <section
+                class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-200/70 space-y-4">
                 <div class="flex justify-between items-center border-b border-slate-100 pb-4">
                     <div>
                         <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                            <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 13v-1m4 1v-3m4 3V8M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path></svg>
+                            <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 13v-1m4 1v-3m4 3V8M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z">
+                                </path>
+                            </svg>
                             月度网购支出趋势 (RM)
                         </h2>
                     </div>
@@ -262,24 +376,35 @@
     <!-- Modals -->
 
     <!-- 商品详情 Modal (Info Modal) -->
-    <div id="detailModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div id="detailModal"
+        class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xl overflow-hidden">
             <div class="bg-slate-50 px-6 py-4 border-b border-slate-100 flex justify-between items-center">
                 <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                    <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                    <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
                     订单详细信息
                 </h3>
                 <button onclick="closeDetailModal()" class="text-slate-400 hover:text-slate-600">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
                 </button>
             </div>
             <div class="p-6 space-y-4 text-sm text-slate-800">
                 <!-- 基本与价格 -->
                 <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 grid grid-cols-2 gap-3">
-                    <div><span class="text-slate-400 text-xs block">订单号</span><span id="detailOrderNum" class="font-mono font-bold text-xs text-slate-800">-</span></div>
-                    <div><span class="text-slate-400 text-xs block">下单时间</span><span id="detailOrderTime" class="font-mono text-xs text-slate-700">-</span></div>
-                    <div><span class="text-slate-400 text-xs block">价格 (RM)</span><span id="detailPriceMYR" class="font-bold text-teal-600">-</span></div>
-                    <div><span class="text-slate-400 text-xs block">价格 (RMB)</span><span id="detailPriceRMB" class="font-mono text-xs text-slate-700">-</span></div>
+                    <div><span class="text-slate-400 text-xs block">订单号</span><span id="detailOrderNum"
+                            class="font-mono font-bold text-xs text-slate-800">-</span></div>
+                    <div><span class="text-slate-400 text-xs block">下单时间</span><span id="detailOrderTime"
+                            class="font-mono text-xs text-slate-700">-</span></div>
+                    <div><span class="text-slate-400 text-xs block">价格 (RM)</span><span id="detailPriceMYR"
+                            class="font-bold text-teal-600">-</span></div>
+                    <div><span class="text-slate-400 text-xs block">价格 (RMB)</span><span id="detailPriceRMB"
+                            class="font-mono text-xs text-slate-700">-</span></div>
                 </div>
                 <!-- 商品名称与规格 -->
                 <div>
@@ -291,7 +416,11 @@
                 <div class="grid grid-cols-2 gap-4 pt-2">
                     <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
                         <span class="text-xs font-semibold text-teal-600 flex items-center gap-1 mb-1">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path></svg>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0">
+                                </path>
+                            </svg>
                             中国物流 (CN)
                         </span>
                         <div id="detailCnCourier" class="font-medium text-xs text-slate-800">-</div>
@@ -299,7 +428,11 @@
                     </div>
                     <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
                         <span class="text-xs font-semibold text-blue-600 flex items-center gap-1 mb-1">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path></svg>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0">
+                                </path>
+                            </svg>
                             大马物流 (MY)
                         </span>
                         <div id="detailMyCourier" class="font-medium text-xs text-slate-800">-</div>
@@ -308,88 +441,159 @@
                 </div>
                 <!-- 备注与其他 -->
                 <div class="grid grid-cols-2 gap-3 pt-1">
-                    <div><span class="text-slate-400 text-xs block">签收时间</span><span id="detailReceivedTime" class="font-mono text-xs text-slate-700">-</span></div>
-                    <div><span class="text-slate-400 text-xs block">备注</span><span id="detailRemarks" class="text-xs text-slate-700">-</span></div>
+                    <div><span class="text-slate-400 text-xs block">签收时间</span><span id="detailReceivedTime"
+                            class="font-mono text-xs text-slate-700">-</span></div>
+                    <div><span class="text-slate-400 text-xs block">备注</span><span id="detailRemarks"
+                            class="text-xs text-slate-700">-</span></div>
                 </div>
             </div>
             <!-- 弹窗底部操作区：删除订单、标记/撤销签收、编辑订单 -->
-            <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <div
+                class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                 <!-- 红底白字删除按钮 -->
-                <button onclick="deleteFromDetail()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition-all shadow-sm inline-flex items-center gap-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                <button onclick="deleteFromDetail()"
+                    class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition-all shadow-sm inline-flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                        </path>
+                    </svg>
                     删除订单
                 </button>
                 <div class="flex flex-wrap items-center gap-2">
                     <!-- 标记签收 / 撤销签收 动态按钮 -->
-                    <button id="detailToggleReceiveBtn" onclick="toggleReceiveFromDetail()" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-sm inline-flex items-center gap-1.5"></button>
-                    <button onclick="editFromDetail()" class="bg-gradient-to-r from-emerald-600 to-blue-600 hover:from-emerald-500 hover:to-blue-500 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition-all shadow-sm inline-flex items-center gap-1.5">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    <button id="detailToggleReceiveBtn" onclick="toggleReceiveFromDetail()"
+                        class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-sm inline-flex items-center gap-1.5"></button>
+                    <button onclick="editFromDetail()"
+                        class="bg-gradient-to-r from-emerald-600 to-blue-600 hover:from-emerald-500 hover:to-blue-500 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition-all shadow-sm inline-flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z">
+                            </path>
+                        </svg>
                         编辑订单
                     </button>
-                    <button onclick="closeDetailModal()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 px-3.5 py-2 rounded-xl text-xs font-medium transition-colors">关闭</button>
+                    <button onclick="closeDetailModal()"
+                        class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 px-3.5 py-2 rounded-xl text-xs font-medium transition-colors">关闭</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Add/Edit Record Modal -->
-    <div id="formModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 hidden flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div id="formModal"
+        class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 hidden flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl overflow-hidden shrink-0">
             <div class="bg-slate-50 px-6 py-4 border-b border-slate-100 flex justify-between items-center">
                 <h3 id="modalTitle" class="text-lg font-bold text-slate-900">新增记录</h3>
                 <button onclick="closeFormModal()" class="text-slate-400 hover:text-slate-600">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
                 </button>
             </div>
             <form id="recordForm" onsubmit="handleFormSubmit(event)" class="p-6 space-y-5">
                 <input type="hidden" id="recordId">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div><label class="block text-xs font-semibold text-slate-500 uppercase mb-1">订单号</label><input type="text" id="orderNum" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"></div>
-                    <div><label class="block text-xs font-semibold text-slate-500 uppercase mb-1">下单时间 *</label><input type="text" id="orderTime" required class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl font-mono outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"></div>
-                    <div><label class="block text-xs font-semibold text-slate-500 uppercase mb-1">签收时间</label><input type="text" id="receivedTime" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl font-mono outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"></div>
+                    <div><label class="block text-xs font-semibold text-slate-500 uppercase mb-1">订单号</label><input
+                            type="text" id="orderNum"
+                            class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
+                    </div>
+                    <div><label class="block text-xs font-semibold text-slate-500 uppercase mb-1">下单时间 *</label><input
+                            type="text" id="orderTime" required
+                            class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl font-mono outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
+                    </div>
+                    <div><label class="block text-xs font-semibold text-slate-500 uppercase mb-1">签收时间</label><input
+                            type="text" id="receivedTime"
+                            class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl font-mono outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
+                    </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div><label class="block text-xs font-semibold text-slate-500 uppercase mb-1">产品名称 *</label><input type="text" id="productName" required class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"></div>
-                    <div><label class="block text-xs font-semibold text-slate-500 uppercase mb-1">描述/规格</label><input type="text" id="description" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"></div>
+                    <div><label class="block text-xs font-semibold text-slate-500 uppercase mb-1">产品名称 *</label><input
+                            type="text" id="productName" required
+                            class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
+                    </div>
+                    <div><label class="block text-xs font-semibold text-slate-500 uppercase mb-1">描述/规格</label><input
+                            type="text" id="description"
+                            class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
+                    </div>
                 </div>
-                <div class="bg-slate-50 border-slate-200/80 grid grid-cols-1 md:grid-cols-2 gap-4 p-4 rounded-xl border">
+                <div
+                    class="bg-slate-50 border-slate-200/80 grid grid-cols-1 md:grid-cols-2 gap-4 p-4 rounded-xl border">
                     <div>
                         <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">价格 (¥)</label>
-                        <div class="relative"><span class="text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 text-sm">¥</span><input type="number" step="0.01" id="priceRMB" oninput="autoConvertCurrency()" class="w-full pl-8 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"></div>
+                        <div class="relative"><span
+                                class="text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 text-sm">¥</span><input
+                                type="number" step="0.01" id="priceRMB" oninput="autoConvertCurrency()"
+                                class="w-full pl-8 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
+                        </div>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">价格 (RM) *</label>
-                        <div class="relative"><span class="text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 text-sm">RM</span><input type="number" step="0.01" id="priceMYR" required class="w-full pl-10 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"></div>
+                        <div class="relative"><span
+                                class="text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 text-sm">RM</span><input
+                                type="number" step="0.01" id="priceMYR" required
+                                class="w-full pl-10 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
+                        </div>
                     </div>
                 </div>
                 <div class="border-t border-slate-100 pt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="flex items-center gap-1 text-xs font-semibold mb-1 text-teal-600">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path></svg>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0">
+                                </path>
+                            </svg>
                             中国快递 (CN)
                         </label>
-                        <input type="text" id="cnCourier" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
+                        <input type="text" id="cnCourier"
+                            class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
                     </div>
-                    <div><label class="block text-xs font-semibold text-slate-500 mb-1">中国单号</label><input type="text" id="cnTracking" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl font-sans outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"></div>
+                    <div><label class="block text-xs font-semibold text-slate-500 mb-1">中国单号</label><input type="text"
+                            id="cnTracking"
+                            class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl font-sans outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
+                    </div>
                 </div>
                 <div class="border-t border-slate-100 pt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="flex items-center gap-1 text-xs font-semibold mb-1 text-blue-600">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path></svg>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0">
+                                </path>
+                            </svg>
                             大马快递 (MY)
                         </label>
-                        <input type="text" id="myCourier" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
+                        <input type="text" id="myCourier"
+                            class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
                     </div>
-                    <div><label class="block text-xs font-semibold text-slate-500 mb-1">大马单号 (集包自动高亮)</label><input type="text" id="myTracking" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl font-sans outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"></div>
+                    <div><label class="block text-xs font-semibold text-slate-500 mb-1">大马单号 (集包自动高亮)</label><input
+                            type="text" id="myTracking"
+                            class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl font-sans outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
+                    </div>
                 </div>
                 <div class="border-t border-slate-100 pt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div><label class="block text-xs font-semibold text-slate-500 mb-1">备注</label><input type="text" id="remarks" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"></div>
-                    <div><label class="block text-xs font-semibold text-slate-500 mb-1">其他</label><input type="text" id="other" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"></div>
+                    <div><label class="block text-xs font-semibold text-slate-500 mb-1">备注</label><input type="text"
+                            id="remarks"
+                            class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
+                    </div>
+                    <div><label class="block text-xs font-semibold text-slate-500 mb-1">其他</label><input type="text"
+                            id="other"
+                            class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
+                    </div>
                 </div>
                 <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
-                    <button type="button" onclick="closeFormModal()" class="px-5 py-2.5 rounded-xl text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">取消</button>
-                    <button type="submit" class="px-6 py-2.5 rounded-xl text-sm text-white bg-gradient-to-r from-emerald-600 to-blue-600 hover:from-emerald-500 hover:to-blue-500 shadow-sm font-semibold inline-flex items-center gap-1.5 transition-all">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                    <button type="button" onclick="closeFormModal()"
+                        class="px-5 py-2.5 rounded-xl text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">取消</button>
+                    <button type="submit"
+                        class="px-6 py-2.5 rounded-xl text-sm text-white bg-gradient-to-r from-emerald-600 to-blue-600 hover:from-emerald-500 hover:to-blue-500 shadow-sm font-semibold inline-flex items-center gap-1.5 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12">
+                            </path>
+                        </svg>
                         保存上传至云端
                     </button>
                 </div>
@@ -398,151 +602,235 @@
     </div>
 
     <!-- Mark Received Modal -->
-    <div id="markReceivedModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div id="markReceivedModal"
+        class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-4">
             <h3 class="font-bold text-slate-900 flex items-center gap-2">
-                <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
                 确定标记签收此商品？
             </h3>
             <div class="bg-slate-50 p-3.5 rounded-xl text-xs space-y-1.5 border border-slate-200/80 text-slate-700">
-                <div class="flex justify-between"><span class="text-slate-400">订单号:</span><span id="markPreviewOrderNum" class="font-mono font-semibold">-</span></div>
-                <div class="flex justify-between"><span class="text-slate-400">名称:</span><span id="markPreviewProductName" class="font-bold text-slate-900">-</span></div>
-                <div id="markBundledNotice" class="hidden text-[11px] text-teal-700 bg-teal-50 p-2 rounded-lg mt-1 border border-teal-200 flex items-center gap-1.5">
-                    <svg class="w-4 h-4 shrink-0 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                <div class="flex justify-between"><span class="text-slate-400">订单号:</span><span id="markPreviewOrderNum"
+                        class="font-mono font-semibold">-</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">名称:</span><span
+                        id="markPreviewProductName" class="font-bold text-slate-900">-</span></div>
+                <div id="markBundledNotice"
+                    class="hidden text-[11px] text-teal-700 bg-teal-50 p-2 rounded-lg mt-1 border border-teal-200 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 shrink-0 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
+                        </path>
+                    </svg>
                     <span>包含同单号集包，将自动一并签收关联包裹。</span>
                 </div>
             </div>
             <div>
                 <label class="block text-xs font-semibold text-slate-500 mb-1">签收日期与时间</label>
-                <input type="text" id="markReceivedDateTimeInput" required class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl font-mono outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
+                <input type="text" id="markReceivedDateTimeInput" required
+                    class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl font-mono outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
             </div>
             <div class="flex justify-end gap-3 pt-2">
-                <button onclick="closeMarkReceivedModal()" class="px-4 py-2 rounded-xl text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">取消</button>
-                <button onclick="confirmMarkReceived()" class="px-5 py-2 rounded-xl text-xs text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 font-semibold shadow-sm transition-all">确认签收</button>
+                <button onclick="closeMarkReceivedModal()"
+                    class="px-4 py-2 rounded-xl text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">取消</button>
+                <button onclick="confirmMarkReceived()"
+                    class="px-5 py-2 rounded-xl text-xs text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 font-semibold shadow-sm transition-all">确认签收</button>
             </div>
         </div>
     </div>
 
     <!-- Settings Modal (设置、云同步账号与导入/导出备份) -->
-    <div id="settingsModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div id="settingsModal"
+        class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm p-6 space-y-5 my-auto">
             <div class="flex justify-between items-center border-b border-slate-100 pb-3">
                 <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                    <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4">
+                        </path>
+                    </svg>
                     系统设置
                 </h3>
                 <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
                 </button>
             </div>
-            
+
             <div class="space-y-4">
                 <!-- 1. 账号登入卡片 -->
                 <div class="bg-slate-50/70 p-4 rounded-2xl border border-slate-200/90 space-y-3">
                     <label class="flex items-center gap-2 text-xs font-bold text-slate-600">
-                        <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                        <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z">
+                            </path>
+                        </svg>
                         账号登入
                     </label>
 
                     <!-- 未登入状态：居中显示 [Google Logo] 登入 -->
                     <div id="logged-out-view">
-                        <button id="login-btn" type="button" onclick="loginWithGoogle(); closeSettingsModal()" class="w-full bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-700 border border-slate-200 px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm flex items-center justify-center gap-2.5 transition-all">
-                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                        <button id="login-btn" type="button" onclick="loginWithGoogle(); closeSettingsModal()"
+                            class="w-full bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-700 border border-slate-200 px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm flex items-center justify-center gap-2.5 transition-all">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                                <path fill="#4285F4"
+                                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                                <path fill="#34A853"
+                                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                                <path fill="#FBBC05"
+                                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                                <path fill="#EA4335"
+                                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                            </svg>
                             <span>登入</span>
                         </button>
                     </div>
-                    
+
                     <!-- 已登入状态：左侧圆形头像 + 右侧用户名与登出按钮 -->
                     <div id="logged-in-view" class="hidden flex items-center gap-3.5 pt-0.5">
                         <!-- 左侧头像容器（比卡片背景略深一点的中性灰底色 + 细边框） -->
-                        <div class="w-14 h-14 rounded-full bg-slate-200/80 border border-slate-300/80 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
-                            <img id="user-avatar-img" src="" alt="用户头像" referrerpolicy="no-referrer" class="w-full h-full object-cover hidden">
-                            <svg id="user-avatar-fallback" class="w-7 h-7 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        <div
+                            class="w-14 h-14 rounded-full bg-slate-200/80 border border-slate-300/80 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+                            <img id="user-avatar-img" src="" alt="用户头像" referrerpolicy="no-referrer"
+                                class="w-full h-full object-cover hidden">
+                            <svg id="user-avatar-fallback" class="w-7 h-7 text-slate-600" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                             </svg>
                         </div>
 
                         <!-- 右侧上下两行：用户名 + 登出按钮 -->
                         <div class="flex-1 min-w-0 flex flex-col gap-2">
                             <div id="user-info" class="text-sm font-bold text-slate-800 truncate px-1" title=""></div>
-                            <button id="logout-btn" type="button" onclick="logoutGoogle(); closeSettingsModal()" class="w-full bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5 shadow-sm">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                            <button id="logout-btn" type="button" onclick="logoutGoogle(); closeSettingsModal()"
+                                class="w-full bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5 shadow-sm">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                                    </path>
+                                </svg>
                                 登出
                             </button>
                         </div>
                     </div>
-                        <!-- 右侧上下两行：用户名 + 登出按钮 -->
-                        <div class="flex-1 min-w-0 flex flex-col gap-2">
-                            <div id="user-info" class="text-sm font-bold text-slate-800 truncate px-1" title=""></div>
-                            <button id="logout-btn" type="button" onclick="logoutGoogle(); closeSettingsModal()" class="w-full bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5 shadow-sm">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
-                                登出
-                            </button>
-                        </div>
+                    <!-- 右侧上下两行：用户名 + 登出按钮 -->
+                    <div class="flex-1 min-w-0 flex flex-col gap-2">
+                        <div id="user-info" class="text-sm font-bold text-slate-800 truncate px-1" title=""></div>
+                        <button id="logout-btn" type="button" onclick="logoutGoogle(); closeSettingsModal()"
+                            class="w-full bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5 shadow-sm">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                                </path>
+                            </svg>
+                            登出
+                        </button>
                     </div>
                 </div>
+            </div>
 
-                <!-- 可折叠默认汇率设置卡片（默认折叠） -->
-                <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden transition-all">
-                    <button type="button" onclick="toggleRateSection()" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-50/80 transition-colors">
-                        <span class="flex items-center gap-2.5 text-sm font-bold text-slate-700">
-                            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            默认汇率设置
-                        </span>
-                        <svg id="rateChevronIcon" class="w-4 h-4 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                    </button>
+            <!-- 可折叠默认汇率设置卡片（默认折叠） -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden transition-all">
+                <button type="button" onclick="toggleRateSection()"
+                    class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-50/80 transition-colors">
+                    <span class="flex items-center gap-2.5 text-sm font-bold text-slate-700">
+                        <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                            </path>
+                        </svg>
+                        默认汇率设置
+                    </span>
+                    <svg id="rateChevronIcon" class="w-4 h-4 text-slate-500 transition-transform duration-200"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
 
-                    <div id="rateSectionBody" class="hidden px-4 pb-4 pt-3 space-y-2 border-t border-slate-100 bg-slate-50/50">
-                        <label class="block text-xs font-semibold text-slate-500 uppercase">
-                            换算比例 (1 RMB = ? MYR)
+                <div id="rateSectionBody"
+                    class="hidden px-4 pb-4 pt-3 space-y-2 border-t border-slate-100 bg-slate-50/50">
+                    <label class="block text-xs font-semibold text-slate-500 uppercase">
+                        换算比例 (1 RMB = ? MYR)
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <input type="number" step="0.001" id="exchangeRateInput"
+                            onchange="updateExchangeRate(this.value)"
+                            class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl font-mono outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
+                            placeholder="0.65">
+                        <span class="text-xs font-bold text-slate-500 whitespace-nowrap">RM/¥</span>
+                    </div>
+                    <span class="text-[11px] text-slate-400 block">修改后自动作用于新创建订单的汇率自动换算。</span>
+                </div>
+            </div>
+
+            <!-- 3. 可折叠导入/导出备份卡片（默认折叠） -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden transition-all">
+                <button type="button" onclick="toggleBackupSection()"
+                    class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-50/80 transition-colors">
+                    <span class="flex items-center gap-2.5 text-sm font-bold text-slate-700">
+                        <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4">
+                            </path>
+                        </svg>
+                        导入/导出备份
+                    </span>
+                    <svg id="backupChevronIcon" class="w-4 h-4 text-slate-500 transition-transform duration-200"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+
+                <div id="backupSectionBody" class="hidden px-4 pb-4 pt-1 space-y-3 border-t border-slate-100">
+                    <!-- 导出备份 -->
+                    <div class="space-y-2 pt-2">
+                        <span class="block text-xs font-semibold text-slate-500">导出备份</span>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" onclick="exportDataJSON()"
+                                class="py-2.5 px-3 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100/80 text-indigo-600 font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                </svg>
+                                导出JSON
+                            </button>
+                            <button type="button" onclick="exportDataCSV()"
+                                class="py-2.5 px-3 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100/80 text-emerald-600 font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                                    </path>
+                                </svg>
+                                导出CSV
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 导入备份 -->
+                    <div class="space-y-2 pt-2 border-t border-slate-100">
+                        <span class="block text-xs font-semibold text-slate-500">导入备份</span>
+                        <label
+                            class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer shadow-sm transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                            </svg>
+                            导入JSON
+                            <input type="file" id="importFileInput" accept=".json" class="hidden"
+                                onchange="importDataJSON(event)">
                         </label>
-                        <div class="flex items-center gap-2">
-                            <input type="number" step="0.001" id="exchangeRateInput" onchange="updateExchangeRate(this.value)" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl font-mono outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500" placeholder="0.65">
-                            <span class="text-xs font-bold text-slate-500 whitespace-nowrap">RM/¥</span>
-                        </div>
-                        <span class="text-[11px] text-slate-400 block">修改后自动作用于新创建订单的汇率自动换算。</span>
-                    </div>
-                </div>
-
-                <!-- 3. 可折叠导入/导出备份卡片（默认折叠） -->
-                <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden transition-all">
-                    <button type="button" onclick="toggleBackupSection()" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-50/80 transition-colors">
-                        <span class="flex items-center gap-2.5 text-sm font-bold text-slate-700">
-                            <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
-                            导入/导出备份
-                        </span>
-                        <svg id="backupChevronIcon" class="w-4 h-4 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                    </button>
-
-                    <div id="backupSectionBody" class="hidden px-4 pb-4 pt-1 space-y-3 border-t border-slate-100">
-                        <!-- 导出备份 -->
-                        <div class="space-y-2 pt-2">
-                            <span class="block text-xs font-semibold text-slate-500">导出备份</span>
-                            <div class="grid grid-cols-2 gap-2.5">
-                                <button type="button" onclick="exportDataJSON()" class="py-2.5 px-3 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100/80 text-indigo-600 font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                                    导出JSON
-                                </button>
-                                <button type="button" onclick="exportDataCSV()" class="py-2.5 px-3 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100/80 text-emerald-600 font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                                    导出CSV
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- 导入备份 -->
-                        <div class="space-y-2 pt-2 border-t border-slate-100">
-                            <span class="block text-xs font-semibold text-slate-500">导入备份</span>
-                            <label class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer shadow-sm transition-colors">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
-                                导入JSON
-                                <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importDataJSON(event)">
-                            </label>
-                        </div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
     </div>
 
     <!-- Firebase 云端服务逻辑 -->
@@ -565,7 +853,7 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
         const provider = new GoogleAuthProvider();
-        
+
         window.currentUser = null;
 
         window.loginWithGoogle = () => signInWithPopup(auth, provider);
@@ -633,7 +921,7 @@
             }
         });
 
-        window.saveRecords = function() {
+        window.saveRecords = function () {
             if (!window.currentUser) {
                 window.showToast("请先登录 Google 账号！", "error");
                 return;
@@ -660,8 +948,8 @@
         // 全局汇率变量（默认 0.65，优先读取本地存储）
         window.RMB_TO_MYR_RATE = parseFloat(localStorage.getItem('pdd_exchange_rate')) || 0.65;
 
-        document.addEventListener('DOMContentLoaded', () => { 
-            initFlatpickrPickers(); 
+        document.addEventListener('DOMContentLoaded', () => {
+            initFlatpickrPickers();
             document.getElementById('exchangeRateInput').value = window.RMB_TO_MYR_RATE;
         });
 
@@ -695,10 +983,10 @@
             }
         }
 
-        function autoConvertCurrency() { 
-            const r = parseFloat(document.getElementById('priceRMB').value); 
-            if(!isNaN(r) && r > 0) {
-                document.getElementById('priceMYR').value = (r * window.RMB_TO_MYR_RATE).toFixed(2); 
+        function autoConvertCurrency() {
+            const r = parseFloat(document.getElementById('priceRMB').value);
+            if (!isNaN(r) && r > 0) {
+                document.getElementById('priceMYR').value = (r * window.RMB_TO_MYR_RATE).toFixed(2);
             }
         }
 
@@ -831,7 +1119,7 @@
             document.getElementById('detailReceivedTime').innerText = formatDisplayDateTime(r.receivedTime);
             document.getElementById('detailProductName').innerText = r.productName || '-';
             document.getElementById('detailDescription').innerText = r.description || '无规格描述';
-            document.getElementById('detailPriceMYR').innerText = `RM ${parseFloat(r.priceMYR||0).toFixed(2)}`;
+            document.getElementById('detailPriceMYR').innerText = `RM ${parseFloat(r.priceMYR || 0).toFixed(2)}`;
             document.getElementById('detailPriceRMB').innerText = `¥ ${r.priceRMB || '-'}`;
             document.getElementById('detailCnCourier').innerText = r.cnCourier || '-';
             document.getElementById('detailCnTracking').innerText = r.cnTracking || '未录入';
@@ -924,7 +1212,7 @@
         function formatDisplayDateTime(v) {
             if (!v) return '-'; const d = parseToDateObj(v); if (!d) return String(v);
             const pad = n => String(n).padStart(2, '0');
-            return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+            return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
         }
 
         function getMYTrackingHighlightMap() {
@@ -934,20 +1222,20 @@
             const map = {};
             dupes.forEach((t, i) => {
                 const y = i % 2 === 0;
-                map[t] = { 
-                    count: counts[t], 
-                    badge: y 
-                        ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white' 
-                        : 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white', 
-                    style: y 
-                        ? 'bg-emerald-50 border-emerald-200 text-emerald-700' 
-                        : 'bg-blue-50 border-blue-200 text-blue-700' 
+                map[t] = {
+                    count: counts[t],
+                    badge: y
+                        ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white'
+                        : 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white',
+                    style: y
+                        ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                        : 'bg-blue-50 border-blue-200 text-blue-700'
                 };
             });
             return { map, total: dupes.length };
         }
 
-        window.renderTable = function() {
+        window.renderTable = function () {
             const tbody = document.getElementById('recordsTableBody'), es = document.getElementById('emptyState');
             const search = document.getElementById('searchInput').value.trim().toLowerCase();
             const filter = document.getElementById('statusFilter').value;
@@ -956,8 +1244,8 @@
             const list = window.records.filter(r => {
                 const rec = !!(r.receivedTime && String(r.receivedTime).trim());
                 const bun = map[(r.myTracking || '').trim()] !== undefined;
-                const mSearch = [r.productName, r.orderNum, r.cnTracking, r.myTracking, r.remarks].some(s => (s||'').toLowerCase().includes(search));
-                const mStat = filter==='ALL' || (filter==='PENDING' && !rec) || (filter==='RECEIVED' && rec) || (filter==='BUNDLED' && bun);
+                const mSearch = [r.productName, r.orderNum, r.cnTracking, r.myTracking, r.remarks].some(s => (s || '').toLowerCase().includes(search));
+                const mStat = filter === 'ALL' || (filter === 'PENDING' && !rec) || (filter === 'RECEIVED' && rec) || (filter === 'BUNDLED' && bun);
                 return mSearch && mStat;
             });
 
@@ -975,10 +1263,10 @@
                     const isChecked = selectedIds.has(r.id);
                     const tr = document.createElement('tr');
                     tr.className = `${isChecked ? 'bg-teal-50/70' : ''} hover:bg-slate-50/80 border-b border-slate-100 transition-colors`;
-                    
+
                     tr.innerHTML = `
                         <td class="px-4 xl:px-5 py-4">
-                            <div class="text-xs font-bold text-slate-900 flex gap-1"><span>${r.orderNum||'无'}</span></div>
+                            <div class="text-xs font-bold text-slate-900 flex gap-1"><span>${r.orderNum || '无'}</span></div>
                             <div class="text-slate-400 text-[11px] font-sans mt-1">${formatDisplayDateTime(r.orderTime)}</div>
                             <div class="mt-2 pt-1.5 border-t border-dashed border-slate-200">
                                 <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
@@ -988,24 +1276,24 @@
                             </div>
                         </td>
                         <td class="px-4 xl:px-5 py-4">
-    <div class="font-semibold text-slate-900 max-w-[220px] lg:max-w-sm xl:max-w-lg 2xl:max-w-2xl truncate" title="${(r.productName||'').replace(/"/g, '&quot;')}">${r.productName||''}</div>
-    <div class="text-slate-400 text-xs max-w-[220px] lg:max-w-sm xl:max-w-lg 2xl:max-w-2xl truncate mt-0.5" title="${(r.description||'').replace(/"/g, '&quot;')}">${r.description||''}</div>
+    <div class="font-semibold text-slate-900 max-w-[220px] lg:max-w-sm xl:max-w-lg 2xl:max-w-2xl truncate" title="${(r.productName || '').replace(/"/g, '&quot;')}">${r.productName || ''}</div>
+    <div class="text-slate-400 text-xs max-w-[220px] lg:max-w-sm xl:max-w-lg 2xl:max-w-2xl truncate mt-0.5" title="${(r.description || '').replace(/"/g, '&quot;')}">${r.description || ''}</div>
 </td>
-                        <td class="px-5 py-4 text-right"><div class="font-extrabold text-teal-600">RM ${parseFloat(r.priceMYR||0).toFixed(2)}</div><div class="text-slate-400 text-xs font-sans mt-0.5">¥ ${r.priceRMB||'-'}</div></td>
-                        <td class="px-4 xl:px-5 py-4"><div class="text-xs font-medium text-slate-800">${r.cnCourier||'-'}</div><div class="text-slate-400 text-xs mt-1 font-sans">${r.cnTracking||'-'}</div></td>
+                        <td class="px-5 py-4 text-right"><div class="font-extrabold text-teal-600">RM ${parseFloat(r.priceMYR || 0).toFixed(2)}</div><div class="text-slate-400 text-xs font-sans mt-0.5">¥ ${r.priceRMB || '-'}</div></td>
+                        <td class="px-4 xl:px-5 py-4"><div class="text-xs font-medium text-slate-800">${r.cnCourier || '-'}</div><div class="text-slate-400 text-xs mt-1 font-sans">${r.cnTracking || '-'}</div></td>
                         <td class="px-4 xl:px-5 py-4">
-                            <div class="text-xs font-medium text-slate-800">${r.myCourier||'-'}</div>
-                            <div class="text-xs mt-1 font-medium ${hl ? hl.style : 'bg-slate-50 border-slate-200 text-slate-700'} px-1.5 py-0.5 rounded inline-block border">${r.myTracking||'未录入'}</div>
+                            <div class="text-xs font-medium text-slate-800">${r.myCourier || '-'}</div>
+                            <div class="text-xs mt-1 font-medium ${hl ? hl.style : 'bg-slate-50 border-slate-200 text-slate-700'} px-1.5 py-0.5 rounded inline-block border">${r.myTracking || '未录入'}</div>
                             ${hl ? `<div class="mt-1"><span class="${hl.badge} text-[10px] font-bold px-2 py-0.5 rounded-full badge-pulse shadow-sm inline-flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>集包 (${hl.count}件)</span></div>` : ''}
                         </td>
                         <td class="px-4 xl:px-5 py-4">
-                            ${rec 
-                                ? `<div class="flex items-center gap-1.5">
+                            ${rec
+                            ? `<div class="flex items-center gap-1.5">
                                        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>已签收</span>
                                        <button onclick="unmarkReceived('${r.id}')" title="撤销签收" class="p-1 rounded-lg bg-slate-50 border border-slate-200 hover:border-amber-400 text-amber-500 transition-colors"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg></button>
                                    </div>
-                                   <div class="text-slate-400 text-[11px] mt-1">${formatDisplayDateTime(r.receivedTime)}</div>` 
-                                : `<div class="flex items-center gap-1.5">
+                                   <div class="text-slate-400 text-[11px] mt-1">${formatDisplayDateTime(r.receivedTime)}</div>`
+                            : `<div class="flex items-center gap-1.5">
                                        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 inline-flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>待签收</span>
                                        <button onclick="openMarkReceivedModal('${r.id}')" title="标记签收" class="p-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-600 hover:bg-emerald-600 hover:text-white transition-colors"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg></button>
                                    </div>`}
@@ -1023,8 +1311,8 @@
         }
 
         function updateStatistics(dupes) {
-            let myr=0, rmb=0, p=0, r=0;
-            window.records.forEach(x => { myr+=parseFloat(x.priceMYR||0); rmb+=parseFloat(x.priceRMB||0); (x.receivedTime && String(x.receivedTime).trim()) ? r++ : p++; });
+            let myr = 0, rmb = 0, p = 0, r = 0;
+            window.records.forEach(x => { myr += parseFloat(x.priceMYR || 0); rmb += parseFloat(x.priceRMB || 0); (x.receivedTime && String(x.receivedTime).trim()) ? r++ : p++; });
             document.getElementById('statTotalMYR').innerText = `RM ${myr.toFixed(2)}`;
             document.getElementById('statTotalRMB').innerText = `折合人民币 ¥ ${rmb.toFixed(2)}`;
             document.getElementById('statTotalItems').innerText = window.records.length;
@@ -1038,18 +1326,18 @@
             const sums = {};
             window.records.forEach(r => {
                 const d = parseToDateObj(r.orderTime);
-                if (d) { const k = `${d.getFullYear()}年${String(d.getMonth()+1).padStart(2,'0')}月`; sums[k] = (sums[k]||0) + parseFloat(r.priceMYR||0); }
+                if (d) { const k = `${d.getFullYear()}年${String(d.getMonth() + 1).padStart(2, '0')}月`; sums[k] = (sums[k] || 0) + parseFloat(r.priceMYR || 0); }
             });
             const labels = Object.keys(sums).sort();
             const data = labels.map(l => sums[l].toFixed(2));
             const ctx = document.getElementById('monthlyExpenseChart').getContext('2d');
-            if(expenseChartInstance) expenseChartInstance.destroy();
-            
+            if (expenseChartInstance) expenseChartInstance.destroy();
+
             expenseChartInstance = new Chart(ctx, {
                 type: 'bar',
-                data: { labels: labels.length?labels:['暂无'], datasets: [{ label: '月度总支出 (RM)', data: data.length?data:[0], backgroundColor: '#0D9488', borderRadius: 8 }] },
-                options: { 
-                    responsive: true, 
+                data: { labels: labels.length ? labels : ['暂无'], datasets: [{ label: '月度总支出 (RM)', data: data.length ? data : [0], backgroundColor: '#0D9488', borderRadius: 8 }] },
+                options: {
+                    responsive: true,
                     maintainAspectRatio: false,
                     scales: {
                         x: { ticks: { color: '#64748B' }, grid: { color: 'rgba(226, 232, 240, 0.8)' } },
@@ -1062,14 +1350,14 @@
 
         function openFormModal() {
             document.getElementById('formModal').classList.remove('hidden');
-            if(!document.getElementById('recordId').value){ 
+            if (!document.getElementById('recordId').value) {
                 document.getElementById('modalTitle').innerText = '新增记录';
-                document.getElementById('recordForm').reset(); 
-                fpOrderTime.setDate(new Date()); 
-                fpReceivedTime.clear(); 
+                document.getElementById('recordForm').reset();
+                fpOrderTime.setDate(new Date());
+                fpReceivedTime.clear();
             }
         }
-        function closeFormModal() { document.getElementById('formModal').classList.add('hidden'); document.getElementById('recordId').value=''; document.getElementById('recordForm').reset(); }
+        function closeFormModal() { document.getElementById('formModal').classList.add('hidden'); document.getElementById('recordId').value = ''; document.getElementById('recordForm').reset(); }
 
         function handleFormSubmit(e) {
             e.preventDefault();
@@ -1083,55 +1371,55 @@
                 myCourier: document.getElementById('myCourier').value.trim(), myTracking: document.getElementById('myTracking').value.trim(),
                 remarks: document.getElementById('remarks').value.trim(), other: document.getElementById('other').value.trim()
             };
-            if(id) { const i = window.records.findIndex(r=>r.id===id); if(i>-1) window.records[i]=data; } else window.records.unshift(data);
-            if(window.saveRecords) window.saveRecords(); renderTable(); closeFormModal();
+            if (id) { const i = window.records.findIndex(r => r.id === id); if (i > -1) window.records[i] = data; } else window.records.unshift(data);
+            if (window.saveRecords) window.saveRecords(); renderTable(); closeFormModal();
         }
 
         function editRecord(id) {
-            const r = window.records.find(x=>x.id===id); if(!r) return;
+            const r = window.records.find(x => x.id === id); if (!r) return;
             document.getElementById('modalTitle').innerText = '修改记录';
-            document.getElementById('recordId').value = r.id; document.getElementById('orderNum').value = r.orderNum||'';
+            document.getElementById('recordId').value = r.id; document.getElementById('orderNum').value = r.orderNum || '';
             r.orderTime ? fpOrderTime.setDate(parseToDateObj(r.orderTime)) : fpOrderTime.setDate(new Date());
             r.receivedTime ? fpReceivedTime.setDate(parseToDateObj(r.receivedTime)) : fpReceivedTime.clear();
-            ['productName','description','priceRMB','priceMYR','cnCourier','cnTracking','myCourier','myTracking','remarks','other'].forEach(k=>document.getElementById(k).value=r[k]||'');
+            ['productName', 'description', 'priceRMB', 'priceMYR', 'cnCourier', 'cnTracking', 'myCourier', 'myTracking', 'remarks', 'other'].forEach(k => document.getElementById(k).value = r[k] || '');
             openFormModal();
         }
 
-        function askDeleteRecord(id) { 
-            if(confirm("确定要删除此订单记录？")) { 
-                window.records = window.records.filter(r=>r.id!==id); 
+        function askDeleteRecord(id) {
+            if (confirm("确定要删除此订单记录？")) {
+                window.records = window.records.filter(r => r.id !== id);
                 selectedIds.delete(id);
-                if(window.saveRecords) window.saveRecords(); 
-                renderTable(); 
-            } 
+                if (window.saveRecords) window.saveRecords();
+                renderTable();
+            }
         }
 
         function openMarkReceivedModal(id) {
-            const r = window.records.find(x=>x.id===id); if(!r) return; recordToMarkReceivedId = id;
-            document.getElementById('markPreviewOrderNum').innerText = r.orderNum||'-'; document.getElementById('markPreviewProductName').innerText = r.productName||'-';
-            const t = (r.myTracking||'').trim(), n = document.getElementById('markBundledNotice');
-            if(t && window.records.filter(x=>(x.myTracking||'').trim()===t && x.id!==id).length > 0) n.classList.remove('hidden'); else n.classList.add('hidden');
+            const r = window.records.find(x => x.id === id); if (!r) return; recordToMarkReceivedId = id;
+            document.getElementById('markPreviewOrderNum').innerText = r.orderNum || '-'; document.getElementById('markPreviewProductName').innerText = r.productName || '-';
+            const t = (r.myTracking || '').trim(), n = document.getElementById('markBundledNotice');
+            if (t && window.records.filter(x => (x.myTracking || '').trim() === t && x.id !== id).length > 0) n.classList.remove('hidden'); else n.classList.add('hidden');
             fpMarkReceivedTime.setDate(new Date()); document.getElementById('markReceivedModal').classList.remove('hidden');
         }
         function closeMarkReceivedModal() { document.getElementById('markReceivedModal').classList.add('hidden'); recordToMarkReceivedId = null; }
 
         function confirmMarkReceived() {
-            if(!recordToMarkReceivedId) return; const r = window.records.find(x=>x.id===recordToMarkReceivedId); const val = document.getElementById('markReceivedDateTimeInput').value;
-            if(!val||!val.trim()) return window.showToast('请选择时间！','error');
-            if(r) {
-                const t = val.trim(), myT = (r.myTracking||'').trim(); r.receivedTime = t; let c = 1;
-                if(myT) window.records.forEach(x => { if(x.id!==r.id && (x.myTracking||'').trim()===myT) { x.receivedTime=t; c++; } });
-                if(window.saveRecords) window.saveRecords(); renderTable(); window.showToast(`成功签收 ${c} 件包裹`,'success');
+            if (!recordToMarkReceivedId) return; const r = window.records.find(x => x.id === recordToMarkReceivedId); const val = document.getElementById('markReceivedDateTimeInput').value;
+            if (!val || !val.trim()) return window.showToast('请选择时间！', 'error');
+            if (r) {
+                const t = val.trim(), myT = (r.myTracking || '').trim(); r.receivedTime = t; let c = 1;
+                if (myT) window.records.forEach(x => { if (x.id !== r.id && (x.myTracking || '').trim() === myT) { x.receivedTime = t; c++; } });
+                if (window.saveRecords) window.saveRecords(); renderTable(); window.showToast(`成功签收 ${c} 件包裹`, 'success');
             }
             closeMarkReceivedModal();
         }
 
         function unmarkReceived(id) {
-            const r = window.records.find(x=>x.id===id);
-            if(r) {
-                r.receivedTime = ''; let c = 1; const myT = (r.myTracking||'').trim();
-                if(myT) window.records.forEach(x => { if(x.id!==r.id && (x.myTracking||'').trim()===myT && x.receivedTime) { x.receivedTime=''; c++; } });
-                if(window.saveRecords) window.saveRecords(); renderTable(); window.showToast(`撤销了 ${c} 件商品的签收`,'info');
+            const r = window.records.find(x => x.id === id);
+            if (r) {
+                r.receivedTime = ''; let c = 1; const myT = (r.myTracking || '').trim();
+                if (myT) window.records.forEach(x => { if (x.id !== r.id && (x.myTracking || '').trim() === myT && x.receivedTime) { x.receivedTime = ''; c++; } });
+                if (window.saveRecords) window.saveRecords(); renderTable(); window.showToast(`撤销了 ${c} 件商品的签收`, 'info');
             }
         }
 
@@ -1153,7 +1441,7 @@
             return `${dd}${mm}${yyyy}_${hh}${min}${ss}`;
         }
 
-        document.addEventListener('click', function(event) {
+        document.addEventListener('click', function (event) {
             // 关闭表格三点操作下拉菜单
             const rowMenu = document.getElementById('rowActionMenu');
             const rowBtn = event.target.closest('button[onclick^="openRowActionMenu"]');
@@ -1197,12 +1485,12 @@
         function openSettingsModal() { document.getElementById('settingsModal').classList.remove('hidden'); }
         function closeSettingsModal() { document.getElementById('settingsModal').classList.add('hidden'); }
 
-        window.importDataJSON = function(event) {
+        window.importDataJSON = function (event) {
             const file = event.target.files[0];
             if (!file) return;
 
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = function (e) {
                 let importedRecords;
                 try {
                     // 去除可能存在的 UTF-8 BOM 字符后再解析
@@ -1251,18 +1539,19 @@
             event.target.value = '';
         };
 
-        window.showToast = function(msg, type='info') {
+        window.showToast = function (msg, type = 'info') {
             const c = document.getElementById('toastContainer'), t = document.createElement('div');
-            t.className = `px-4 py-3 rounded-xl shadow-xl border text-sm text-white transition-all transform translate-y-2 opacity-0 flex items-center gap-2 ${type==='success'?'bg-gradient-to-r from-emerald-700 to-teal-700 border-emerald-500/50':type==='error'?'bg-rose-800 border-rose-600/80':'bg-slate-800 border-slate-700'}`;
-            const icon = type === 'success' 
+            t.className = `px-4 py-3 rounded-xl shadow-xl border text-sm text-white transition-all transform translate-y-2 opacity-0 flex items-center gap-2 ${type === 'success' ? 'bg-gradient-to-r from-emerald-700 to-teal-700 border-emerald-500/50' : type === 'error' ? 'bg-rose-800 border-rose-600/80' : 'bg-slate-800 border-slate-700'}`;
+            const icon = type === 'success'
                 ? `<svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`
                 : type === 'error'
-                ? `<svg class="w-4 h-4 text-rose-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`
-                : `<svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+                    ? `<svg class="w-4 h-4 text-rose-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`
+                    : `<svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
             t.innerHTML = `${icon}<span>${msg}</span>`; c.appendChild(t);
-            setTimeout(()=>t.classList.remove('translate-y-2','opacity-0'),10); 
-            setTimeout(()=>{t.classList.add('opacity-0'); setTimeout(()=>t.remove(),300);}, 3000);
+            setTimeout(() => t.classList.remove('translate-y-2', 'opacity-0'), 10);
+            setTimeout(() => { t.classList.add('opacity-0'); setTimeout(() => t.remove(), 300); }, 3000);
         }
     </script>
 </body>
+
 </html>
