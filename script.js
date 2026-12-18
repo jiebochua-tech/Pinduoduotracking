@@ -9,8 +9,8 @@ let fpOrderTime = null, fpReceivedTime = null, fpMarkReceivedTime = null;
 // 全局汇率变量（默认 0.65，优先读取本地存储）
 window.RMB_TO_MYR_RATE = parseFloat(localStorage.getItem('pdd_exchange_rate')) || 0.65;
 
-document.addEventListener('DOMContentLoaded', () => { 
-    initFlatpickrPickers(); 
+document.addEventListener('DOMContentLoaded', () => {
+    initFlatpickrPickers();
     const rateInput = document.getElementById('exchangeRateInput');
     if (rateInput) rateInput.value = window.RMB_TO_MYR_RATE;
 });
@@ -45,10 +45,10 @@ function updateExchangeRate(val) {
     }
 }
 
-function autoConvertCurrency() { 
-    const r = parseFloat(document.getElementById('priceRMB').value); 
-    if(!isNaN(r) && r > 0) {
-        document.getElementById('priceMYR').value = (r * window.RMB_TO_MYR_RATE).toFixed(2); 
+function autoConvertCurrency() {
+    const r = parseFloat(document.getElementById('priceRMB').value);
+    if (!isNaN(r) && r > 0) {
+        document.getElementById('priceMYR').value = (r * window.RMB_TO_MYR_RATE).toFixed(2);
     }
 }
 
