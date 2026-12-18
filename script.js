@@ -1,4 +1,77 @@
-renderTable();
+window.records = [];
+let selectedIds = new Set();
+let currentFilteredIds = [];
+let recordToMarkReceivedId = null;
+let currentDetailRecordId = null;
+let expenseChartInstance = null;
+let fpOrderTime = null, fpReceivedTime = null, fpMarkReceivedTime = null;
+
+// 全局汇率变量（默认 0.65，优先读取本地存储）
+window.RMB_TO_MYR_RATE = parseFloat(localStorage.getItem('pdd_exchange_rate')) || 0.65;
+
+document.addEventListener('DOMContentLoaded', () => { 
+    initFlatpickrPickers(); 
+    const rateInput = document.getElementById('exchangeRateInput');
+    if (rateInput) rateInput.value = window.RMB_TO_MYR_RATE;
+});
+
+/* --- 1. 设置弹窗内备份面板折叠切换 --- */
+function toggleBackupSection() {
+    const body = document.getElementById('backupSectionBody');
+    const icon = document.getElementById('backupChevronIcon');
+    if (!body || !icon) return;
+    const isHidden = body.classList.toggle('hidden');
+    icon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+}
+
+/* --- 汇率设置面板折叠切换 --- */
+function toggleRateSection() {
+    const body = document.getElementById('rateSectionBody');
+    const icon = document.getElementById('rateChevronIcon');
+    if (!body || !icon) return;
+    const isHidden = body.classList.toggle('hidden');
+    icon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+}
+
+/* --- 2. 汇率设置逻辑 --- */
+function updateExchangeRate(val) {
+    const rate = parseFloat(val);
+    if (!isNaN(rate) && rate > 0) {
+        window.RMB_TO_MYR_RATE = rate;
+        localStorage.setItem('pdd_exchange_rate', rate);
+        window.showToast(`汇率已设定为 1 RMB = ${rate} MYR`, 'success');
+    } else {
+        window.showToast('请输入有效的汇率数值！', 'error');
+    }
+}
+
+function autoConvertCurrency() { 
+    const r = parseFloat(document.getElementById('priceRMB').value); 
+    if(!isNaN(r) && r > 0) {
+        document.getElementById('priceMYR').value = (r * window.RMB_TO_MYR_RATE).toFixed(2); 
+    }
+}
+
+/* --- 3. 多选与批量操作逻辑 --- */
+function toggleRowSelect(id, checked) {
+    if (checked) selectedIds.add(id);
+    else selectedIds.delete(id);
+    updateSelectionUI();
+}
+
+function toggleSelectAll(checked) {
+    if (checked) {
+        currentFilteredIds.forEach(id => selectedIds.add(id));
+    } else {
+        currentFilteredIds.forEach(id => selectedIds.delete(id));
+    }
+    renderTable();
+}
+
+function clearSelection() {
+    selectedIds.clear();
+    renderTable();
+}
 
 function updateSelectionUI() {
     const validIds = new Set(window.records.map(r => r.id));
