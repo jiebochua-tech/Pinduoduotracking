@@ -666,19 +666,6 @@
                             </button>
                         </div>
                     </div>
-                    <!-- 右侧上下两行：用户名 + 登出按钮 -->
-                    <div class="flex-1 min-w-0 flex flex-col gap-2">
-                        <div id="user-info" class="text-sm font-bold text-slate-800 truncate px-1" title=""></div>
-                        <button id="logout-btn" type="button" onclick="logoutGoogle(); closeSettingsModal()"
-                            class="w-full bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5 shadow-sm">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
-                                </path>
-                            </svg>
-                            登出
-                        </button>
-                    </div>
                 </div>
             </div>
 
@@ -776,7 +763,6 @@
                 </div>
             </div>
         </div>
-    </div>
     </div>
     <!-- 1. 先加载普通业务脚本（暴露所有 onclick 全局函数） -->
     <script src="script.js"></script>
